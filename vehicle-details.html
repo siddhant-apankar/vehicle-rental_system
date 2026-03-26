@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Details</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='templates/vehicle-details.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h1 class="logo"><img src="{{ url_for('static', filename='images/car-rental.png') }}"> RentRide</h1>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('static', filename='templates/Homepage.html') }}">Home</a></li>
+        <li><a href="{{ url_for('static', filename='templates/vehicles.html') }}">Vehicles</a></li>
+    </ul>
+</nav>
+
+<section class="details">
+
+<div class="details-container">
+
+<div class="details-image">
+    <img id="vehicleImage" src="">
+</div>
+
+<div class="details-info">
+
+    <h1 id="vehicleName">Vehicle Name</h1>
+
+    <div class="rating">
+        ⭐⭐⭐⭐☆ <span>4.5 (128 reviews)</span>
+    </div>
+
+  <h1>{{ vehicle.name }}</h1>
+<p>₹{{ vehicle.price }}/day</p>
+<img src="{{ url_for('static', filename=vehicle.image) }}">
+
+    <p class="availability">✔ Available Now</p>
+
+    <div class="highlights">
+        <span>🚗 20 km/l</span>
+        <span>👥 5 seats</span>
+        <span>⚙ Manual</span>
+    </div>
+
+    <p class="desc">
+        Smooth, comfortable and perfect for all journeys.
+    </p>
+
+    <ul class="features">
+        <li>✔ AC</li>
+        <li>✔ Bluetooth</li>
+        <li>✔ GPS</li>
+        <li>✔ Insured</li>
+    </ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="booking">
+
+<h2>Book This Vehicle</h2>
+
+<form class="booking-form" id="bookingForm" action="/book" method="POST">
+<input type="hidden" name="name" value="{{ vehicle.name }}">
+<input type="date" id="pickup" required>
+<input type="date" id="drop" required>
+
+<button type="submit">Confirm Booking</button>
+
+<p class="note">
+🔒 Secure Booking | 🚫 Free Cancellation
+</p>
+
+</form>
+
+</section>
+
+
+<section class="reviews">
+
+<h2>Customer Reviews</h2>
+
+<div class="review">
+⭐⭐⭐⭐⭐ "Great ride!" - Rahul
+</div>
+
+<div class="review">
+⭐⭐⭐⭐ "Smooth experience" - Priya
+</div>
+
+</section>
+
+
+<footer>
+<p>© RentRide</p>
+</footer>
+
+
+<!-- ===== JS ===== -->
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+const price = params.get("price");
+const image = params.get("image");
+
+// Set values
+document.getElementById("vehicleName").innerText = name || "Vehicle";
+document.getElementById("vehiclePrice").innerText = "₹" + (price || "0") + "/day";
+document.getElementById("vehicleImage").src = image || "";
+
+// Booking logic
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const pickup = document.getElementById("pickup").value;
+    const drop = document.getElementById("drop").value;
+
+    if(!pickup || !drop){
+        alert("Select dates");
+        return;
+    }
+
+    if(pickup > drop){
+        alert("Invalid dates");
+        return;
+    }
+
+    window.location.href = "confirmation.html?name=" + name;
+});
+
+</script>
+
+</body>
+</html>

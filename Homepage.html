@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Rental System</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='browse.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vehicle-details.css') }}">
+   
+</head>
+
+<body>
+ <!-- decorative shapes -->
+    <div class="shapes">
+
+       
+        <div class="rectangle rect1"></div>
+        <div class="rectangle rect2"></div>
+        <div class="rectangle rect3"></div>
+        
+        <div class="circle cir1"></div>
+        <div class="circle cir2"></div>
+        <div class="circle cir3"></div>
+
+        <div class="triangle-img">
+            <img src="{{ url_for('static', filename='images/pexels-thirdman-8482859.jpg') }}" alt="Car key">
+        </div>
+    </div>
+<!-- ================= NAVBAR ================= -->
+<header>
+
+
+
+
+    <nav class="navbar">
+        <h1 class="logo">
+            <img src="{{ url_for('static', filename='images/car-rental.png') }}" alt="">RentRide
+        </h1>
+
+        <ul class="nav-links">
+            <li class="nav-list"><a href="#">Home</a></li>
+            <li class="nav-list"><a href="{{ url_for('static', filename='templates/Vehicles.html') }}">Vehicles</a></li>
+            <li class="nav-list"><a href="#">About</a></li>
+            <li class="nav-list"><a href="#">Contact</a></li>
+            <li class="nav-list">
+                <a href="#"> 
+                <button class="login">Login</button>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+    <div class="headline">Ready for the Road?</div>
+    <p>Choose from cars, bikes, and scooters at affordable prices.</p>
+
+    <button  onclick="window.location.href='{{ url_for('templates', filename='templates/Vehicles.html') }}'" >Browse Vehicles</button>
+</section>
+
+</header>
+<!-- ================= SEARCH SECTION ================= -->
+<section class="booking-Section">
+<img src="{{ url_for('static', filename='images/pexels-yaroslav-shuraev-1553962.jpg') }}" alt="" class="booking-img">
+    
+<section class="search">
+
+  <h2>Find Your Perfect Ride</h2>
+
+  <form>
+
+    <div class="form-group">
+      <label>Vehicle Type</label>
+      <select>
+        <option>Car</option>
+        <option>Bike</option>
+        <option>Scooter</option>
+      </select>
+    </div>
+
+    <div class="date-grid">
+
+      <div class="form-group">
+        <label>Pickup Date</label>
+        <input type="date">
+      </div>
+
+      <div class="form-group">
+        <label>Return Date</label>
+        <input type="date">
+      </div>
+
+    </div>
+
+    <button type="submit" >🔍 Search Vehicles</button>
+
+  </form>
+
+</section>
+</section>
+
+
+<!-- ================= FEATURED VEHICLES ================= -->
+<section class="vehicles">
+
+    <h2>Featured Vehicles</h2>
+
+    <div class="vehicle-container">
+
+        <div class="vehicle-card">
+            <h3>Maruti Swift</h3>
+            <p>₹1500 per day</p>
+            <button>View Details</button>
+        </div>
+
+        <div class="vehicle-card">
+            <h3>Royal Enfield</h3>
+            <p>₹900 per day</p>
+            <button>View Details</button>
+        </div>
+
+        <div class="vehicle-card">
+            <h3>Honda Activa</h3>
+            <p>₹300 per day</p>
+            <button>View Details</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how-it-works">
+
+    <h2>How It Works</h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <h3>1. Choose Vehicle</h3>
+            <p>Select from available vehicles.</p>
+        </div>
+
+        <div class="step">
+            <h3>2. Book Online</h3>
+            <p>Select rental dates and confirm booking.</p>
+        </div>
+
+        <div class="step">
+            <h3>3. Pick Up</h3>
+            <p>Collect your vehicle and enjoy the ride.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="features">
+
+    <h2>Why Choose Us</h2>
+
+    <ul>
+        <li>Wide range of vehicles</li>
+        <li>Affordable prices</li>
+        <li>Quick booking process</li>
+        <li>24/7 customer support</li>
+    </ul>
+
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews">
+
+    <h2>Customer Reviews</h2>
+
+    <p>"Great service and well maintained vehicles!"</p>
+    <p>- Rahul Sharma</p>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+
+    <p>© 2026 Vehicle Rental System</p>
+    <p>Email: support@rentride.com</p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+
+/* Search Card */
+.search {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  padding: 2rem;
+  max-width: 45rem;
+  width: 100%;
+  top: 100%;
+ 
+position: absolute;
+
+
+}
+
+.booking-img{
+  
+  top: 0;
+  left: 0;
+  width: 65%;
+  height: 65%;
+  object-fit: cover;
+  z-index: -1;
+  clip-path: polygon(50% 0%, 100% 100%, 50% 100%, 0% 0%, 0% 100%, 100% 0%);
+}
+
+/* Form */
+.search form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+/* Inputs and Select */
+.search select,
+.search input[type="date"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  outline: none;
+  transition: all 0.2s;
+  background-color: white;
+  color: #111827;
+  font-size: 1rem;
+}
+
+.search select:focus,
+.search input[type="date"]:focus {
+  border-color: #6366f1;
+  ring: 2px;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Date Grid */
+.date-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .date-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Submit Button */
+.search button[type="submit"] {
+  width: 100%;
+  background-color: #6366f1;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.search button[type="submit"]:hover {
+  background-color: #4f46e5;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.search{
+  
+  right: 5%;
+  top: 900px;
+
+  max-width:500px;
+  width:100%;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+  
+
+  /* overlaps hero section */
+}
+.search form{
+  margin-top: 1rem;
+  
+}
+.search select:hover,
+.search input:hover{
+  border-color: #6366f1;
+}
+.search button{
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  
+}
+
+.search select,
+.search input{
+  padding:14px 16px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  font-size:15px;
+  background:white;
+  transition:all 0.2s ease;
+}
+
+.search select:focus,
+.search input:focus{
+  border-color:#6366f1;
+  box-shadow:0 0 0 3px rgba(99,102,241,0.15);
+}
+
+
+

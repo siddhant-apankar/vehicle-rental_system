@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles - RentRide</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='browse.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vehicle-details.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+ <nav class="navbar">
+        <h1 class="logo">
+            <img src="{{ url_for('static', filename='images/car-rental.png') }}" alt="">RentRide
+        </h1>
+
+        <ul class="nav-links">
+            <li class="nav-list"><a href="#">Home</a></li>
+            <li class="nav-list"><a href="vehicle.html">Vehicles</a></li>
+            <li class="nav-list"><a href="#">About</a></li>
+            <li class="nav-list"><a href="#">Contact</a></li>
+            <li class="nav-list">
+                <a href="#"> 
+                <button class="login">Login</button>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+
+<!-- ================= VEHICLE PAGE ================= -->
+<section class="vehicle-page">
+
+    <h2>Available Vehicles</h2>
+
+    <div class="vehicle-layout">
+
+        <!-- FILTERS -->
+        <div class="filters">
+
+            <h3>Filters</h3>
+
+            <label>Vehicle Type</label>
+            <select id="typeFilter">
+                <option>All</option>
+                <option>Car</option>
+                <option>Bike</option>
+                <option>Scooter</option>
+            </select>
+
+            <label>Price Range</label>
+            <input type="range" id="priceFilter" min="0" max="5000" step="100  >
+
+            <label >Sort By</label>
+            <select  id="sortFilter" >
+                <option value="default">Default</option>
+                <option value="price-low-to-high">Price Low to High</option>
+                <option value="price-high-to-low">Price High to Low</option>
+            </select>
+
+        </div>
+
+
+        <!-- VEHICLE GRID -->
+        <div class="vehicle-grid">
+
+            <!-- CARD 1 -->
+            <div class="vehicle-card" data-type="car" data-price="1500">
+                <img src="{{ url_for('static', filename='images/pexels-negativespace-97075.jpg') }}">
+                <div class="vehicle-card-content">
+                    <h3>Maruti Swift</h3>
+                    <p>Comfortable city ride</p>
+                    <div class="price">₹1500/day</div>
+                    <button onclick="window.location.href='vehicle-details.html'" <button 
+class="book-btn"
+data-name="Maruti Swift"
+data-price="1500"
+data-image="{{ url_for('static', filename='images/pexels-negativespace-97075.jpg') }}">
+<a href="/details/{{ vehicle.name }}">Book Now</a>
+</button>>
+                        Book Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="vehicle-card" data-type="bike" data-price="900">
+                <img src="{{ url_for('static', filename='images/pexels-introspectivedsgn-4695098.jpg') }}">
+                <div class="vehicle-card-content">
+                    <h3>Royal Enfield</h3>
+                    <p>Powerful touring bike</p>
+                    <div class="price">₹900/day</div>
+                    <button onclick="window.location.href='vehicle-details.html'" class="book-btn"
+data-name="Royal Enfield"
+data-price="900"
+data-image="{{ url_for('static', filename='images/pexels-introspectivedsgn-4695098.jpg') }}">
+                        <a href="/details/{{ vehicle.name }}">Book Now</a>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="vehicle-card" data-type="scooter" data-price="300">
+                <img src="{{ url_for('static', filename='images/pexels-yaroslav-shuraev-1553962.jpg') }}">
+                <div class="vehicle-card-content">
+                    <h3>Honda Activa</h3>
+                    <p>Easy & affordable scooter</p>
+                    <div class="price">₹300/day</div>
+                    <button onclick="window.location.href='vehicle-details.html'" class="book-btn"
+data-name="Honda Activa"
+data-price="300"
+data-image="{{ url_for('static', filename='images/pexels-yaroslav-shuraev-1553962.jpg') }}">
+                        <a href="/details/{{ vehicle.name }}">Book Now</a>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="vehicle-card" data-type="car" data-price="2200">
+                <img src="{{ url_for('static', filename='images/pexels-thirdman-8482859.jpg') }}">
+                <div class="vehicle-card-content">
+                    <h3>Hyundai Creta</h3>
+                    <p>Premium SUV experience</p>
+                    <div class="price">₹2200/day</div>
+                    <button onclick="window.location.href='vehicle-details.html'" class="book-btn"
+data-name="Hyundai Creta"
+data-price="2200"
+data-image="{{ url_for('static', filename='images/pexels-thirdman-8482859.jpg') }}">
+                        <a href="/details/{{ vehicle.name }}">Book Now</a>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <p>© 2026 RentRide | Vehicle Rental System</p>
+</footer>
+
+<script src="browse.js"></script>
+</body>
+
+<script id="fix1">
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const typeFilter = document.getElementById("typeFilter");
+    const priceFilter = document.getElementById("priceFilter");
+    const cards = document.querySelectorAll(".vehicle-card");
+
+    function filterVehicles(){
+
+        const selectedType = typeFilter.value.toLowerCase();
+        const maxPrice = parseInt(priceFilter.value) || 10000;
+
+        cards.forEach(card => {
+
+            const type = card.getAttribute("data-type");
+            const price = parseInt(card.getAttribute("data-price"));
+
+            let show = true;
+
+            if(selectedType !== "all" && type !== selectedType){
+                show = false;
+            }
+
+            if(price > maxPrice){
+                show = false;
+            }
+
+            card.style.display = show ? "block" : "none";
+        });
+    }
+
+    typeFilter.addEventListener("change", filterVehicles);
+    priceFilter.addEventListener("input", filterVehicles);
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const sortFilter = document.getElementById("sortFilter");
+    const grid = document.querySelector(".vehicle-grid");
+
+    const originalOrder = Array.from(document.querySelectorAll(".vehicle-card"));
+
+    sortFilter.addEventListener("change", function(){
+
+        const cards = Array.from(document.querySelectorAll(".vehicle-card"));
+
+        let sortedCards;
+
+        if(this.value === "price-low-to-high"){
+            sortedCards = cards.sort((a,b) => {
+                return a.dataset.price - b.dataset.price;
+            });
+        }
+        else if(this.value === "price-high-to-low"){
+            sortedCards = cards.sort((a,b) => {
+                return b.dataset.price - a.dataset.price;
+            });
+        }
+        else if(this.value === "default"){
+            originalOrder.forEach(card => grid.appendChild(card));
+            return;
+        }
+
+        sortedCards.forEach(card => grid.appendChild(card));
+
+    });
+
+});
+
+</script>
+<script>
+
+document.querySelectorAll(".book-btn").forEach(button => {
+
+    button.addEventListener("click", function(){
+
+        const name = this.dataset.name;
+        const price = this.dataset.price;
+        const image = this.dataset.image;
+
+        const url = `vehicle-details.html?name=${name}&price=${price}&image=${image}`;
+
+        window.location.href = url;
+    });
+
+});
+
+</script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const vehicle = JSON.parse(localStorage.getItem("selectedVehicle"));
+
+    if(vehicle){
+        document.getElementById("vehicleName").innerText = vehicle.name;
+        document.getElementById("vehiclePrice").innerText = "₹" + vehicle.price + "/day";
+        document.getElementById("vehicleImage").src = vehicle.image;
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+        const pickup = document.getElementById("pickup").value;
+        const drop = document.getElementById("drop").value;
+
+        if(!pickup || !drop){
+            alert("Select dates");
+            return;
+        }
+
+        if(pickup > drop){
+            alert("Invalid dates");
+            return;
+        }
+
+        // Create booking object
+        const booking = {
+            name: vehicle.name,
+            price: vehicle.price,
+            pickup,
+            drop,
+            date: new Date().toLocaleString()
+        };
+
+        // Get existing bookings
+        let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+        // Add new booking
+        bookings.push(booking);
+
+        // Save
+        localStorage.setItem("bookings", JSON.stringify(bookings));
+
+        // Redirect
+        window.location.href = "confirmation.html";
+
+    });
+
+});
+</script>
+</html>
